@@ -4,359 +4,182 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Itqan Engineering &amp; Services Solution | We Engineer Reliable Solutions</title>
-  <meta name="description" content="Itqan Engineering & Services Solution provides end-to-end mechanical design, piping engineering, industrial gaskets & filtration supply, and plant maintenance support." />
   <style>
-    :root {
-      --navy: #0a2240;
-      --blue: #144272;
-      --orange: #e67e22;
-      --orange-dark: #cf6d17;
-      --bg-light: #f5f7fa;
-      --text: #1e293b;
-      --muted: #5a677d;
-      --border: #dce3ec;
-      --white: #ffffff;
-    }
-
+    :root { --navy: #0a2240; --blue: #144272; --orange: #e67e22; --bg: #f5f7fa; --text: #1e293b; --muted: #5a677d; --border: #dce3ec; --white: #ffffff; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      line-height: 1.65;
-      background: var(--white);
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); line-height: 1.6; background: var(--white); }
     a { text-decoration: none; color: inherit; }
-
-    /* Top Bar */
-    .topbar {
-      background: var(--navy);
-      color: #cbd5e1;
-      font-size: 0.84rem;
-      padding: 8px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-    }
-    .topbar-left span, .topbar-right span { margin-right: 18px; }
-    .topbar a:hover { color: var(--orange); }
-
-    /* Sticky Main Header + Dropdowns */
-    header {
-      background: var(--white);
-      padding: 0 5%;
-      height: 76px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 15px rgba(10,34,64,0.08);
-    }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .brand-main {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: 0.5px;
-    }
+    .topbar { background: var(--navy); color: #cbd5e1; font-size: 0.85rem; padding: 8px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .topbar span { margin-right: 16px; }
+    header { background: var(--white); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .brand-main { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
     .brand-main span { color: var(--orange); }
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-    }
-
-    nav { display: flex; align-items: center; gap: 24px; height: 100%; }
-    .nav-item {
-      position: relative;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      font-weight: 600;
-      font-size: 0.93rem;
-      color: var(--navy);
-      cursor: pointer;
-    }
-    .nav-item:hover { color: var(--orange); }
-    .dropdown {
-      display: none;
-      position: absolute;
-      top: 76px;
-      left: 0;
-      background: var(--white);
-      min-width: 260px;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
-      border-top: 3px solid var(--orange);
-      border-radius: 0 0 6px 6px;
-      padding: 8px 0;
-      z-index: 1001;
-    }
-    .nav-item:hover .dropdown { display: block; }
-    .dropdown a {
-      display: block;
-      padding: 10px 18px;
-      font-size: 0.88rem;
-      color: var(--text);
-      border-bottom: 1px solid #f1f5f9;
-    }
-    .dropdown a:hover { background: var(--bg-light); color: var(--orange); padding-left: 22px; transition: 0.15s; }
-
-    .btn {
-      display: inline-block;
-      background: var(--orange);
-      color: var(--white) !important;
-      padding: 11px 22px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.3px;
-      transition: background 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--orange-dark); }
-    .btn-outline {
-      background: transparent;
-      border: 2px solid var(--white);
-      margin-left: 12px;
-    }
-    .btn-outline:hover { background: rgba(255,255,255,0.12); }
-
-    /* Hero Banner */
-    .hero {
-      background: linear-gradient(115deg, rgba(10,34,64,0.96) 0%, rgba(20,66,114,0.90) 60%, rgba(10,34,64,0.94) 100%);
-      color: var(--white);
-      padding: 95px 5% 85px;
-      position: relative;
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 40px;
-      align-items: center;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(230,126,34,0.18);
-      border-left: 4px solid var(--orange);
-      color: #ffbe76;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: 2.65rem;
-      line-height: 1.18;
-      margin-bottom: 18px;
-      font-weight: 800;
-    }
-    .hero p {
-      font-size: 1.06rem;
-      color: #e2e8f0;
-      margin-bottom: 28px;
-    }
-    .hero-panel {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-top: 4px solid var(--orange);
-      padding: 28px;
-      border-radius: 6px;
-    }
-    .hero-panel h3 { color: #ffbe76; margin-bottom: 14px; font-size: 1.15rem; }
-    .hero-panel ul { list-style: none; }
-    .hero-panel li {
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      font-size: 0.93rem;
-      color: #f1f5f9;
-    }
-    .hero-panel li:last-child { border-bottom: none; }
-
-    /* General Sections */
-    section { padding: 75px 5%; }
-    .container { max-width: 1200px; margin: 0 auto; }
-    .bg-light { background: var(--bg-light); }
+    .brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+    nav { display: flex; gap: 22px; align-items: center; }
+    nav a { font-weight: 600; font-size: 0.92rem; color: var(--navy); }
+    nav a:hover { color: var(--orange); }
+    .btn { display: inline-block; background: var(--orange); color: var(--white) !important; padding: 10px 20px; border-radius: 4px; font-weight: 700; border: none; cursor: pointer; }
+    .btn-outline { background: transparent; border: 2px solid var(--white); margin-left: 10px; }
+    .hero { background: linear-gradient(120deg, #0a2240, #144272); color: var(--white); padding: 85px 5%; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; max-width: 1180px; margin: 0 auto; align-items: center; }
+    .badge { display: inline-block; background: rgba(230,126,34,0.2); border-left: 4px solid var(--orange); color: #ffbe76; padding: 5px 12px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; margin-bottom: 14px; }
+    .hero h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
+    .hero p { color: #e2e8f0; margin-bottom: 24px; }
+    .panel { background: rgba(255,255,255,0.07); border-top: 4px solid var(--orange); padding: 24px; border-radius: 6px; }
+    .panel h3 { color: #ffbe76; margin-bottom: 12px; }
+    .panel li { list-style: none; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 0.92rem; }
+    section { padding: 65px 5%; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .bg-light { background: var(--bg); }
     .bg-navy { background: var(--navy); color: var(--white); }
-
-    .sec-head {
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto 48px;
-    }
-    .sec-head .kicker {
-      color: var(--orange);
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      display: block;
-      margin-bottom: 6px;
-    }
-    .sec-head h2 {
-      font-size: 2rem;
-      color: var(--navy);
-      margin-bottom: 12px;
-      font-weight: 800;
-    }
+    .sec-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+    .sec-head span { color: var(--orange); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; }
+    .sec-head h2 { font-size: 1.9rem; color: var(--navy); margin: 6px 0 10px; }
     .bg-navy .sec-head h2 { color: var(--white); }
-    .sec-head p { color: var(--muted); font-size: 0.98rem; }
-    .bg-navy .sec-head p { color: #cbd5e1; }
-
-    /* About & Quality/HSE */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 40px;
-      align-items: start;
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--navy); padding: 24px; border-radius: 6px; }
+    .card:hover { border-top-color: var(--orange); }
+    .card h3 { color: var(--navy); margin-bottom: 8px; font-size: 1.12rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    .card ul { padding-left: 18px; font-size: 0.88rem; }
+    .card li { margin-bottom: 5px; }
+    .sector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+    .sector { background: var(--white); border: 1px solid var(--border); border-bottom: 3px solid var(--blue); padding: 18px; text-align: center; font-weight: 700; color: var(--navy); border-radius: 5px; }
+    .model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+    .model { background: rgba(255,255,255,0.07); padding: 20px; border-radius: 6px; text-align: center; }
+    .model h4 { color: #ffbe76; margin-bottom: 6px; }
+    .model p { font-size: 0.86rem; color: #dbeafe; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.9rem; }
+    th { background: var(--navy); color: var(--white); padding: 12px; text-align: left; }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; }
+    .contact-box { background: var(--navy); color: var(--white); padding: 28px; border-radius: 6px; }
+    .contact-box h3 { color: #ffbe76; margin-bottom: 12px; }
+    .contact-box p { margin-bottom: 12px; font-size: 0.92rem; }
+    form { background: var(--white); border: 1px solid var(--border); padding: 26px; border-radius: 6px; }
+    .fg { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 4px; color: var(--navy); }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; font-family: inherit; }
+    footer { background: #06162b; color: #94a3b8; text-align: center; padding: 24px 5%; font-size: 0.86rem; }
+    .wa { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+    @media (max-width: 850px) { .hero-grid, .contact-grid { grid-template-columns: 1fr; } nav { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><span>Mon - Sat: 9:00 AM - 6:00 PM PKT</span><span>Taxila / Punjab, Pakistan</span></div>
+    <div><span>Email: <a href="mailto:info@itqanengg.com">info@itqanengg.com</a></span><span>WhatsApp: <a href="tel:+923001234567">+92 300 1234567</a></span></div>
+  </div>
+  <header>
+    <div><div class="brand-main">ITQAN <span>ENGINEERING</span></div><div class="brand-sub">&amp; Services Solution</div></div>
+    <nav>
+      <a href="#about">About Us</a>
+      <a href="#services">Services</a>
+      <a href="#sectors">Sectors</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact" class="btn">Contact Us</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="badge">We Engineer Reliable Solutions</div>
+        <h1>End-to-End Mechanical, Piping &amp; Industrial Engineering Solutions</h1>
+        <p>Itqan Engineering &amp; Services Solution supports industrial plants, EPCC contractors, and fabricators with detail mechanical &amp; piping engineering, specification-matched gaskets &amp; filtration products, and field maintenance expertise.</p>
+        <a href="#contact" class="btn">Request a Quote</a>
+        <a href="#services" class="btn btn-outline">Our Services</a>
+      </div>
+      <div class="panel">
+        <h3>Core Strengths &amp; Standards</h3>
+        <ul>
+          <li>&#10003; ASME, API, ANSI &amp; ASTM Compliant Design</li>
+          <li>&#10003; 3D CAD Modeling, Piping Isometrics &amp; MTOs</li>
+          <li>&#10003; Industrial Gaskets, Filters &amp; Shutdown Spares</li>
+          <li>&#10003; Plant Maintenance &amp; Turnaround Support</li>
+          <li>&#10003; Offshore CAD &amp; Drafting Value Centre</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="container">
+      <div class="sec-head"><span>About Us</span><h2>Appreciating Value of Time With Zero Compromise on Quality</h2><p><strong>Itqan Engineering &amp; Services Solution</strong> delivers end-to-end mechanical design, piping engineering, industrial sealing &amp; filtration components, and plant maintenance support aligned with ISO 9001, ISO 14001, and ISO 45001 OHS practices.</p></div>
+      <div class="sector-grid" id="sectors">
+        <div class="sector">Oil &amp; Gas</div>
+        <div class="sector">Petrochemicals</div>
+        <div class="sector">Power &amp; Energy</div>
+        <div class="sector">Water Treatment</div>
+        <div class="sector">Cement &amp; Heavy Industry</div>
+        <div class="sector">Commercial &amp; MEP</div>
+      </div>
+    </div>
+  </section>
+  <section id="services" class="bg-light">
+    <div class="container">
+      <div class="sec-head"><span>What We Do</span><h2>Our Services &amp; Industrial Products</h2></div>
+      <div class="grid-3">
+        <div class="card"><h3>1. Plant &amp; Piping Engineering</h3><p>Detail piping design for process plants and pumping facilities.</p><ul><li>Piping Layouts, Isometrics &amp; MTOs</li><li>P&amp;ID Review &amp; Line Lists</li><li>Pipe Support Detailing &amp; Stress Checks</li></ul></div>
+        <div class="card"><h3>2. Mechanical Design &amp; 3D CAD</h3><p>Accurate 3D models and fabrication drawings to ASME/API codes.</p><ul><li>SolidWorks &amp; AutoCAD Equipment Modeling</li><li>Static Equipment &amp; Skid Detailing</li><li>Design for Manufacturing (DFM)</li></ul></div>
+        <div class="card"><h3>3. Industrial Gaskets &amp; Filtration</h3><p>Specification-matched sealing and filtration solutions.</p><ul><li>Spiral Wound, RTJ &amp; Non-Asbestos Gaskets</li><li>Air, Oil, Hydraulic &amp; Process Filters</li><li>ASME B16.20 Flange Sizing &amp; Spares</li></ul></div>
+        <div class="card"><h3>4. Contractor Support</h3><p>Proposal and shop-drawing support for EPCC contractors.</p><ul><li>Bidding BOQ &amp; Proposal Engineering</li><li>Fabrication Spool &amp; Shop Drawings</li><li>As-Built Documentation &amp; Inspection</li></ul></div>
+        <div class="card"><h3>5. Plant Maintenance &amp; Inspection</h3><p>Field engineering to maximize plant reliability and uptime.</p><ul><li>Preventive &amp; Shutdown Maintenance</li><li>Rotating &amp; Static Asset Checks</li><li>Troubleshooting &amp; Hydro-Testing</li></ul></div>
+        <div class="card"><h3>6. Engineering Value Centre</h3><p>Cost-effective remote CAD &amp; drafting engineers.</p><ul><li>Dedicated Offshore Modeling Support</li><li>Fast Turnaround for Peak Workloads</li><li>Aligned With Client CAD Standards</li></ul></div>
+      </div>
+    </div>
+  </section>
+  <section id="models" class="bg-navy">
+    <div class="container">
+      <div class="sec-head"><span>Collaboration</span><h2>Business Engagement Models</h2></div>
+      <div class="model-grid">
+        <div class="model"><h4>JV Partners</h4><p>Joint ventures for multi-disciplinary tenders.</p></div>
+        <div class="model"><h4>Subcontractor</h4><p>Reliable drafting and field execution partner.</p></div>
+        <div class="model"><h4>Lumpsum Basis</h4><p>Fixed-price, milestone-driven delivery.</p></div>
+        <div class="model"><h4>Man-Hour Basis</h4><p>Transparent hourly CAD &amp; engineering support.</p></div>
+        <div class="model"><h4>Offshore Centre</h4><p>Remote engineering team for global clients.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="projects" class="bg-light">
+    <div class="container">
+      <div class="sec-head"><span>Capabilities</span><h2>Representative Engineering Scope</h2></div>
+      <table>
+        <thead><tr><th>#</th><th>Deliverable / Project Scope</th><th>Discipline</th><th>Standard</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Piping Layout, Isometric Generation &amp; Bulk MTO Estimation</td><td>Piping Engineering</td><td>ASME B31.3</td></tr>
+          <tr><td>2</td><td>Process Skid &amp; Static Equipment 3D CAD &amp; Fabrication Drawings</td><td>Mechanical Design</td><td>ASME Sec VIII</td></tr>
+          <tr><td>3</td><td>Spiral Wound &amp; RTJ Gasket Sizing for High-Pressure Flanges</td><td>Industrial Supply</td><td>ASME B16.20</td></tr>
+          <tr><td>4</td><td>Preventive Maintenance &amp; Turnaround Inspection Checklists</td><td>Plant Maintenance</td><td>ISO 45001 OHS</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="container contact-grid">
+      <div class="contact-box">
+        <h3>Direct Contact</h3>
+        <p><strong>Company:</strong> Itqan Engineering &amp; Services Solution</p>
+        <p><strong>Email:</strong> <a href="mailto:info@itqanengg.com">info@itqanengg.com</a></p>
+        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+923001234567">+92 300 1234567</a></p>
+        <p><strong>Location:</strong> Taxila / Punjab, Pakistan</p>
+      </div>
+      <form onsubmit="sendInquiry(event)">
+        <div class="fg"><label>Your Name *</label><input type="text" id="cname" required placeholder="Full Name" /></div>
+        <div class="fg"><label>Email or WhatsApp *</label><input type="text" id="cemail" required placeholder="name@company.com or +92 300..." /></div>
+        <div class="fg"><label>Service Category</label><select id="cservice"><option>Plant &amp; Piping Engineering</option><option>Mechanical Design &amp; 3D CAD</option><option>Industrial Gaskets &amp; Filtration</option><option>Plant Maintenance &amp; Support</option></select></div>
+        <div class="fg"><label>Message *</label><textarea id="cmsg" rows="4" required placeholder="Describe your scope or specifications..."></textarea></div>
+        <button type="submit" class="btn" style="width:100%;">Submit Inquiry</button>
+      </form>
+    </div>
+  </section>
+  <footer>&copy; 2026 Itqan Engineering &amp; Services Solution | itqanengg.com</footer>
+  <a class="wa" href="https://wa.me." target="_blank">WhatsApp Us</a>
+  <script>
+    function sendInquiry(e) {
+      e.preventDefault();
+      const s = encodeURIComponent('Inquiry: ' + document.getElementById('cservice').value + ' - ' + document.getElementById('cname').value);
+      const b = encodeURIComponent('Contact: ' + document.getElementById('cemail').value + '\n\n' + document.getElementById('cmsg').value);
+      window.location.href = 'mailto:info@https://itqanengg.com' + s + '&body=' + b;
     }
-    .about-text p { margin-bottom: 15px; color: var(--muted); }
-    .iso-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .iso-card {
-      background: var(--bg-light);
-      border-left: 4px solid var(--navy);
-      padding: 18px 20px;
-      border-radius: 4px;
-    }
-    .iso-card h4 { color: var(--navy); margin-bottom: 4px; font-size: 1rem; }
-    .iso-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
-
-    /* Sectors Grid */
-    .sector-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-    }
-    .sector-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-bottom: 3px solid var(--blue);
-      padding: 22px 16px;
-      text-align: center;
-      border-radius: 5px;
-      font-weight: 700;
-      color: var(--navy);
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-    .sector-box:hover {
-      border-bottom-color: var(--orange);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(10,34,64,0.07);
-    }
-
-    /* Services & Disciplines Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-    .srv-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy);
-      border-radius: 6px;
-      padding: 28px;
-      transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .srv-card:hover {
-      border-top-color: var(--orange);
-      box-shadow: 0 12px 26px rgba(10,34,64,0.08);
-      transform: translateY(-4px);
-    }
-    .srv-card h3 {
-      color: var(--navy);
-      font-size: 1.18rem;
-      margin-bottom: 10px;
-    }
-    .srv-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 14px;
-    }
-    .srv-card ul {
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .srv-card li { margin-bottom: 6px; }
-
-    /* Disciplines Strip */
-    .disc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 36px;
-    }
-    .disc-item {
-      background: var(--white);
-      border: 1px solid var(--border);
-      padding: 16px 18px;
-      border-radius: 5px;
-      border-left: 4px solid var(--orange);
-    }
-    .disc-item strong { display: block; color: var(--navy); font-size: 0.96rem; margin-bottom: 4px; }
-    .disc-item span { font-size: 0.85rem; color: var(--muted); }
-
-    /* Business Models */
-    .model-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 18px;
-    }
-    .model-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 24px 20px;
-      border-radius: 6px;
-      text-align: center;
-    }
-    .model-card h4 { color: #ffbe76; font-size: 1.05rem; margin-bottom: 8px; }
-    .model-card p { font-size: 0.88rem; color: #dbeafe; }
-
-    /* Projects Showcase & Table */
-    .proj-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-      margin-bottom: 40px;
-    }
-    .proj-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 24px;
-    }
-    .proj-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--orange);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      display: block;
-    }
-    .proj-card h4 { color: var(--navy); font-size: 1.1rem; margin-bottom: 10px; }
-    .proj-meta {
-      font-size: 0.85rem;
+  </script>
+</body>
+</html>
