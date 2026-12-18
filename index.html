@@ -9,8 +9,9 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text); line-height: 1.6; background: var(--white); }
     a { text-decoration: none; color: inherit; }
-    .topbar { background: var(--navy); color: #cbd5e1; font-size: 0.85rem; padding: 8px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .topbar { background: var(--navy); color: #cbd5e1; font-size: 0.84rem; padding: 8px 5%; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
     .topbar span { margin-right: 16px; }
+    .topbar a:hover { color: var(--orange); }
     header { background: var(--white); padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
     .brand-main { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
     .brand-main span { color: var(--orange); }
@@ -54,21 +55,25 @@
     td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; }
     .contact-box { background: var(--navy); color: var(--white); padding: 28px; border-radius: 6px; }
-    .contact-box h3 { color: #ffbe76; margin-bottom: 12px; }
-    .contact-box p { margin-bottom: 12px; font-size: 0.92rem; }
+    .contact-box h3 { color: #ffbe76; margin-bottom: 14px; }
+    .contact-box p { margin-bottom: 12px; font-size: 0.94rem; }
+    .contact-box a { color: #ffbe76; text-decoration: underline; }
     form { background: var(--white); border: 1px solid var(--border); padding: 26px; border-radius: 6px; }
     .fg { margin-bottom: 14px; }
     label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 4px; color: var(--navy); }
     input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; font-family: inherit; }
     footer { background: #06162b; color: #94a3b8; text-align: center; padding: 24px 5%; font-size: 0.86rem; }
-    .wa { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+    .wa { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; padding: 12px 18px; border-radius: 50px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.25); z-index: 200; }
     @media (max-width: 850px) { .hero-grid, .contact-grid { grid-template-columns: 1fr; } nav { display: none; } }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div><span>Mon - Sat: 9:00 AM - 6:00 PM PKT</span><span>Taxila / Punjab, Pakistan</span></div>
-    <div><span>Email: <a href="mailto:info@itqanengg.com">info@itqanengg.com</a></span><span>WhatsApp: <a href="tel:+923001234567">+92 300 1234567</a></span></div>
+    <div>
+      <span>Email: <a href="mailto:zainiqbal3797@gmail.com">zainiqbal3797@gmail.com</a></span>
+      <span>Call / WhatsApp: <a href="tel:+923073785131">+92 307 3785131</a> | <a href="tel:+923061820809">+92 306 1820809</a></span>
+    </div>
   </div>
   <header>
     <div><div class="brand-main">ITQAN <span>ENGINEERING</span></div><div class="brand-sub">&amp; Services Solution</div></div>
@@ -158,8 +163,9 @@
       <div class="contact-box">
         <h3>Direct Contact</h3>
         <p><strong>Company:</strong> Itqan Engineering &amp; Services Solution</p>
-        <p><strong>Email:</strong> <a href="mailto:info@itqanengg.com">info@itqanengg.com</a></p>
-        <p><strong>Phone / WhatsApp:</strong> <a href="tel:+923001234567">+92 300 1234567</a></p>
+        <p><strong>Email:</strong> <a href="mailto:zainiqbal3797@gmail.com">zainiqbal3797@gmail.com</a></p>
+        <p><strong>Phone / WhatsApp 1:</strong> <a href="https://wa.me" target="_blank" rel="noopener">+92 307 3785131</a></p>
+        <p><strong>Phone / WhatsApp 2:</strong> <a href="https://wa.me" target="_blank" rel="noopener">+92 306 1820809</a></p>
         <p><strong>Location:</strong> Taxila / Punjab, Pakistan</p>
       </div>
       <form onsubmit="sendInquiry(event)">
@@ -172,13 +178,13 @@
     </div>
   </section>
   <footer>&copy; 2026 Itqan Engineering &amp; Services Solution | itqanengg.com</footer>
-  <a class="wa" href="https://wa.me." target="_blank">WhatsApp Us</a>
+  <a class="wa" href="https://wa.me." target="_blank" rel="noopener">WhatsApp Us</a>
   <script>
     function sendInquiry(e) {
       e.preventDefault();
       const s = encodeURIComponent('Inquiry: ' + document.getElementById('cservice').value + ' - ' + document.getElementById('cname').value);
       const b = encodeURIComponent('Contact: ' + document.getElementById('cemail').value + '\n\n' + document.getElementById('cmsg').value);
-      window.location.href = 'mailto:info@https://itqanengg.com' + s + '&body=' + b;
+      window.location.href = 'mailto:zainiqbal3797@https://gmail.com' + s + '&body=' + b;
     }
   </script>
 </body>
